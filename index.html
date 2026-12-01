@@ -104,18 +104,9 @@
     .contact-row a:hover { text-decoration: underline; }
     .hours { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.16); color: #d9ebff; font-size: .92rem; }
     .hours:last-child { border-bottom: 0; }
-    .message-card { margin-top: 22px; }
-    .message-card > p { margin: -10px 0 22px; color: #d9ebff; font-size: .92rem; }
-    .message-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .message-form label { display: grid; gap: 7px; color: white; font-size: .87rem; font-weight: 650; }
-    .message-form label.full-width { grid-column: 1 / -1; }
-    .message-form input, .message-form textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,.48); border-radius: 10px; outline: none; background: white; color: var(--ink); font: inherit; font-size: .95rem; }
-    .message-form input:focus, .message-form textarea:focus { border-color: #9ed1ff; box-shadow: 0 0 0 3px rgba(158,209,255,.2); }
-    .message-form textarea { min-height: 120px; resize: vertical; }
-    .message-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; }
-    .message-note { grid-column: 1 / -1; margin: -5px 0 0; color: #d9ebff; font-size: .8rem; }
     .hours strong { color: white; }
     .contact-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .contact-note { margin: 16px 0 0; color: #d9ebff; font-size: .82rem; }
 
     footer { padding: 28px 0; color: #d7e8f9; background: #052d5b; font-size: .84rem; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
@@ -146,8 +137,6 @@
       .product-card { min-height: 180px; padding: 18px 16px; }
       .about-art { min-height: 260px; }
       .about-points { grid-template-columns: 1fr; }
-      .message-form { grid-template-columns: 1fr; }
-      .message-form label.full-width, .message-actions, .message-note { grid-column: auto; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 380px) {
@@ -265,7 +254,7 @@
         <div class="section-heading">
           <p class="eyebrow">İletişim</p>
           <h2>Size nasıl yardımcı olabiliriz?</h2>
-          <p>Teklif veya bilgi talebiniz için bizi arayın ya da aşağıdaki formdan mesajınızı iletin.</p>
+          <p>Teklif veya bilgi için bizi arayın, e-posta gönderin ya da WhatsApp'tan yazın.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-card">
@@ -281,13 +270,15 @@
               </div>
               <div class="contact-row">
                 <div class="product-icon" aria-hidden="true">✉</div>
-                <div><strong>E-posta</strong><a href="mailto:semensigortam@gmail.com">semensigortam@gmail.com</a></div>
+                <div><strong>E-posta</strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=semensigortam%40gmail.com" target="_blank" rel="noopener noreferrer">semensigortam@gmail.com</a></div>
               </div>
             </div>
             <div class="contact-cta">
               <a class="button button-light" href="tel:+905324435083">Hemen arayın <span aria-hidden="true">↗</span></a>
-              <a class="button button-light" href="mailto:semensigortam@gmail.com">E-posta gönderin <span aria-hidden="true">↗</span></a>
+              <a class="button button-light" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=semensigortam%40gmail.com" target="_blank" rel="noopener noreferrer">E-posta gönderin <span aria-hidden="true">↗</span></a>
+              <a class="button button-light" href="https://wa.me/905324435083" target="_blank" rel="noopener noreferrer">WhatsApp'tan yazın <span aria-hidden="true">↗</span></a>
             </div>
+            <p class="contact-note">E-posta bağlantısı Gmail'de alıcı adresi hazır bir taslak açar. Göndermek için Gmail hesabınızla oturum açıp onaylamanız gerekir.</p>
           </div>
           <div class="contact-card">
             <h3>Çalışma saatleri</h3>
@@ -295,29 +286,6 @@
             <div class="hours"><span>Pazar</span><strong>Kapalı</strong></div>
             <p style="margin:22px 0 0;color:#d9ebff;font-size:.9rem">Size uygun bir zamanda görüşmek için telefonla arayabilir veya e-posta gönderebilirsiniz.</p>
           </div>
-        </div>
-        <div class="contact-card message-card">
-          <h3>Mesajınızı bırakın</h3>
-          <p>Bilgilerinizi ve mesajınızı yazın; WhatsApp veya e-posta ile bize iletmek istediğiniz yolu seçin.</p>
-          <form class="message-form" id="message-form">
-            <label>
-              Adınız
-              <input name="name" autocomplete="name" required>
-            </label>
-            <label>
-              Telefon veya e-posta
-              <input name="contact" autocomplete="email" placeholder="Size ulaşabileceğimiz numara veya e-posta" required>
-            </label>
-            <label class="full-width">
-              Mesajınız
-              <textarea name="message" rows="4" required></textarea>
-            </label>
-            <div class="message-actions">
-              <button class="button button-light" type="button" id="send-whatsapp">WhatsApp ile gönder ↗</button>
-              <button class="button button-light" type="button" id="send-email">E-posta ile gönder ↗</button>
-            </div>
-            <p class="message-note">Mesajınız bu sitede saklanmaz. WhatsApp'ta veya Gmail'de taslak olarak açılır; göndermek için ilgili uygulamada onaylamanız gerekir. Gmail hesabınız yoksa iletişim bilgilerimizdeki e-posta bağlantısını kullanabilirsiniz.</p>
-          </form>
         </div>
       </div>
     </section>
@@ -347,42 +315,6 @@
         menuButton.setAttribute("aria-expanded", "false");
         menuButton.setAttribute("aria-label", "Menüyü aç");
       });
-    });
-
-    const messageForm = document.querySelector("#message-form");
-    const getMessageDetails = () => {
-      if (!messageForm.reportValidity()) {
-        return null;
-      }
-
-      const formData = new FormData(messageForm);
-      return [
-        `Ad: ${formData.get("name")}`,
-        `Telefon veya e-posta: ${formData.get("contact")}`,
-        `Mesaj: ${formData.get("message")}`
-      ].join("\n");
-    };
-
-    document.querySelector("#send-whatsapp").addEventListener("click", () => {
-      const details = getMessageDetails();
-      if (details) {
-        const url = `https://wa.me/905324435083?text=${encodeURIComponent(details)}`;
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    });
-
-    document.querySelector("#send-email").addEventListener("click", () => {
-      const details = getMessageDetails();
-      if (details) {
-        const params = new URLSearchParams({
-          view: "cm",
-          fs: "1",
-          to: "semensigortam@gmail.com",
-          su: "Web sitesi iletişim mesajı",
-          body: details
-        });
-        window.location.href = `https://mail.google.com/mail/?${params.toString()}`;
-      }
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
